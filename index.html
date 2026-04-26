@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Mastery - Flashcards</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>English <span>Study</span></h1>
+            <nav class="tabs">
+                <button class="tab-btn active" data-target="setup-screen">Praticar</button>
+                <button class="tab-btn" data-target="vocab-screen">Vocabulário</button>
+            </nav>
+        </header>
+
+        <section id="setup-screen" class="tab-content active">
+            <p>Selecione as categorias para praticar:</p>
+            <div id="category-list" class="category-grid"></div>
+            <button id="start-btn" class="btn-primary">Iniciar Prática</button>
+        </section>
+
+        <section id="vocab-screen" class="tab-content hidden">
+            <div id="vocab-tables-container">
+                </div>
+        </section>
+
+        <section id="exercise-screen" class="tab-content hidden">
+            <div class="header-nav">
+                <button id="quit-btn" class="btn-link">← Sair</button>
+                <div id="progress-counter">0 / 0</div>
+            </div>
+            <div class="card">
+                <div class="term-display">
+                    <h2 id="english-terms">---</h2>
+                    <small>Traduza para português</small>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="answer-input" placeholder="Digite a tradução..." autocomplete="off">
+                    <div id="feedback-message"></div>
+                </div>
+                <div class="actions">
+                    <button id="check-btn" class="btn-primary">Verificar</button>
+                    <button id="show-answer-btn" class="btn-secondary">Mostrar Resposta</button>
+                    <button id="next-btn" class="btn-primary hidden">Próxima</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="end-screen" class="tab-content hidden">
+            <h2>Prática Concluída!</h2>
+            <p>Você completou o deck selecionado.</p>
+            <button id="restart-btn" class="btn-primary">Novo Treino</button>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
