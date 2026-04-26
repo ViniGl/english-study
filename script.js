@@ -550,15 +550,15 @@ function renderVocabTables() {
                 <table class="vocab-table">
                     <thead>
                         <tr>
-                            <th>Inglês</th>
+                            <th>Inglês (Variações)</th>
                             <th>Português</th>
                         </tr>
                     </thead>
                     <tbody>
                         ${DATABASE[cat].map(item => `
                             <tr>
-                                <td><strong>${item.ingles[0]}</strong>${item.ingles.length > 1 ? ' <small>(...)</small>' : ''}</td>
-                                <td>${item.portugues[0]}</td>
+                                <td class="term-col"><strong>${item.ingles.join(' / ')}</strong></td>
+                                <td class="trans-col">${item.portugues.join(', ')}</td>
                             </tr>
                         `).join('')}
                     </tbody>
