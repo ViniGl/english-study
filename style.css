@@ -20,7 +20,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 500px;
+    max-width: 1200px;
     padding: 20px;
     text-align: center;
 }
@@ -171,3 +171,64 @@ th { background-color: #f9fafb; color: #374151; }
 tr:hover { background-color: #f3f4f6; }
 
 .hidden { display: none !important; }
+
+/* Container que segura todos os cards de categoria */
+#vocab-tables-container {
+    display: grid;
+    /* Força 2 colunas de tamanhos iguais */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px;
+    padding: 20px 0;
+    align-items: start;
+}
+
+/* Card de cada categoria */
+.vocab-section {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    max-height: 450px; /* Limita a altura para não esticar o grid */
+}
+
+.vocab-section h2 {
+    margin-top: 0;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 8px;
+}
+
+/* Wrapper para permitir scroll dentro da tabela sem mover a página */
+.table-wrapper {
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.vocab-table th, .vocab-table td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.85rem;
+}
+
+.vocab-table th {
+    background-color: #f8f9fa;
+    position: sticky;
+    top: 0;
+}
+
+/* Responsividade: No celular, vira uma coluna só */
+@media (max-width: 768px) {
+    #vocab-tables-container {
+        grid-template-columns: 1fr;
+    }
+}

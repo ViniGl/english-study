@@ -398,6 +398,104 @@ const DATABASE = {
         { ingles: ["I am inclined to believe"], portugues: ["Eu tendo a acreditar"] },
         { ingles: ["Contrary to popular belief"], portugues: ["Ao contrário da crença popular"] },
         { ingles: ["In terms of"], portugues: ["Em termos de", "No que diz respeito a"] }
+    ],
+    "Substantivos": [
+        // TRABALHO E EDUCAÇÃO
+        { ingles: ["Career", "Job", "Occupation"], portugues: ["Carreira", "Emprego", "Ocupação"] },
+        { ingles: ["Knowledge"], portugues: ["Conhecimento"] },
+        { ingles: ["Skill", "Ability"], portugues: ["Habilidade", "Capacidade"] },
+        { ingles: ["Degree"], portugues: ["Diploma", "Grau acadêmico"] },
+        { ingles: ["Research"], portugues: ["Pesquisa"] },
+        { ingles: ["Meeting"], portugues: ["Reunião"] },
+        { ingles: ["Company", "Business", "Enterprise"], portugues: ["Empresa", "Negócio"] },
+        { ingles: ["Goal", "Target", "Objective"], portugues: ["Meta", "Alvo", "Objetivo"] },
+        { ingles: ["Challenge"], portugues: ["Desafio"] },
+        { ingles: ["Success"], portugues: ["Sucesso"] },
+        { ingles: ["Failure"], portugues: ["Falha", "Fracasso"] },
+
+        // SOCIEDADE E MEIO AMBIENTE
+        { ingles: ["Government"], portugues: ["Governo"] },
+        { ingles: ["Law"], portugues: ["Lei"] },
+        { ingles: ["Society"], portugues: ["Sociedade"] },
+        { ingles: ["Issue", "Problem"], portugues: ["Questão", "Problema"] },
+        { ingles: ["Environment"], portugues: ["Meio ambiente"] },
+        { ingles: ["Growth", "Development"], portugues: ["Crescimento", "Desenvolvimento"] },
+        { ingles: ["Population"], portugues: ["População"] },
+        { ingles: ["Health"], portugues: ["Saúde"] },
+        { ingles: ["Safety", "Security"], portugues: ["Segurança"] },
+        { ingles: ["Wealth"], portugues: ["Riqueza"] },
+
+        // TECNOLOGIA E COMUNICAÇÃO
+        { ingles: ["Device"], portugues: ["Dispositivo", "Aparelho"] },
+        { ingles: ["Software"], portugues: ["Software", "Programa"] },
+        { ingles: ["Data", "Information"], portugues: ["Dados", "Informação"] },
+        { ingles: ["Network"], portugues: ["Rede"] },
+        { ingles: ["Tool"], portugues: ["Ferramenta"] },
+        { ingles: ["Feedback"], portugues: ["Feedback", "Retorno", "Comentários"] },
+
+        // COTIDIANO E OBJETOS
+        { ingles: ["House", "Home"], portugues: ["Casa", "Lar"] },
+        { ingles: ["Building"], portugues: ["Prédio", "Edifício"] },
+        { ingles: ["City", "Town"], portugues: ["Cidade"] },
+        { ingles: ["Street", "Road"], portugues: ["Rua", "Estrada"] },
+        { ingles: ["Country"], portugues: ["País"] },
+        { ingles: ["World"], portugues: ["Mundo"] },
+        { ingles: ["People"], portugues: ["Pessoas"] },
+        { ingles: ["Child", "Children"], portugues: ["Criança", "Crianças"] },
+        { ingles: ["Friendship"], portugues: ["Amizade"] },
+        { ingles: ["Family"], portugues: ["Família"] },
+        { ingles: ["Time"], portugues: ["Tempo"] },
+        { ingles: ["Way", "Path"], portugues: ["Caminho", "Jeito", "Maneira"] },
+        { ingles: ["Day"], portugues: ["Dia"] },
+        { ingles: ["Week"], portugues: ["Semana"] },
+        { ingles: ["Month"], portugues: ["Mês"] },
+        { ingles: ["Year"], portugues: ["Ano"] },
+
+        // NATUREZA E LUGARES
+        { ingles: ["Water"], portugues: ["Água"] },
+        { ingles: ["Air"], portugues: ["Ar"] },
+        { ingles: ["Earth", "Soil", "Ground"], portugues: ["Terra", "Solo", "Chão"] },
+        { ingles: ["Weather"], portugues: ["Clima", "Tempo"] },
+        { ingles: ["Nature"], portugues: ["Natureza"] },
+        { ingles: ["Space"], portugues: ["Espaço"] },
+        { ingles: ["Place"], portugues: ["Lugar"] },
+
+        // ABSTRATOS E QUALIDADES
+        { ingles: ["Freedom"], portugues: ["Liberdade"] },
+        { ingles: ["Truth"], portugues: ["Verdade"] },
+        { ingles: ["Lie"], portugues: ["Mentira"] },
+        { ingles: ["Peace"], portugues: ["Paz"] },
+        { ingles: ["War"], portugues: ["Guerra"] },
+        { ingles: ["Power"], portugues: ["Poder"] },
+        { ingles: ["Strength"], portugues: ["Força"] },
+        { ingles: ["Fear"], portugues: ["Medo"] },
+        { ingles: ["Love"], portugues: ["Amor"] },
+        { ingles: ["Beauty"], portugues: ["Beleza"] },
+        { ingles: ["Choice", "Option"], portugues: ["Escolha", "Opção"] },
+        { ingles: ["Advice"], portugues: ["Conselho"] },
+        { ingles: ["Behavior"], portugues: ["Comportamento"] },
+        { ingles: ["Thought"], portugues: ["Pensamento"] },
+        { ingles: ["Dream"], portugues: ["Sonho"] },
+        { ingles: ["Memory"], portugues: ["Memória", "Lembrança"] },
+        { ingles: ["Reason", "Cause"], portugues: ["Razão", "Motivo", "Causa"] },
+        { ingles: ["Fact"], portugues: ["Fato"] },
+        { ingles: ["Evidence", "Proof"], portugues: ["Evidência", "Prova"] },
+
+        // DINHEIRO E CONSUMO
+        { ingles: ["Money", "Cash"], portugues: ["Dinheiro"] },
+        { ingles: ["Price", "Cost"], portugues: ["Preço", "Custo"] },
+        { ingles: ["Market"], portugues: ["Mercado"] },
+        { ingles: ["Product", "Goods"], portugues: ["Produto", "Mercadorias"] },
+        { ingles: ["Service"], portugues: ["Serviço"] },
+        { ingles: ["Advertisement", "Ad"], portugues: ["Anúncio", "Propaganda"] },
+
+        // CORPO E SAÚDE
+        { ingles: ["Body"], portugues: ["Corpo"] },
+        { ingles: ["Mind"], portugues: ["Mente"] },
+        { ingles: ["Heart"], portugues: ["Coração"] },
+        { ingles: ["Blood"], portugues: ["Sangue"] },
+        { ingles: ["Disease", "Illness"], portugues: ["Doença"] },
+        { ingles: ["Treatment"], portugues: ["Tratamento"] }
     ]
 };
 
@@ -443,25 +541,29 @@ function renderCategoryCheckboxes() {
 }
 
 function renderVocabTables() {
+    if (!vocabContainer) return;
+
     vocabContainer.innerHTML = Object.keys(DATABASE).map(cat => `
         <div class="vocab-section">
             <h2>${cat}</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Inglês (Variações)</th>
-                        <th>Português</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${DATABASE[cat].map(item => `
+            <div class="table-wrapper">
+                <table class="vocab-table">
+                    <thead>
                         <tr>
-                            <td><strong>${item.ingles.join(' / ')}</strong></td>
-                            <td>${item.portugues.join(', ')}</td>
+                            <th>Inglês</th>
+                            <th>Português</th>
                         </tr>
-                    `).join('')}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        ${DATABASE[cat].map(item => `
+                            <tr>
+                                <td><strong>${item.ingles[0]}</strong>${item.ingles.length > 1 ? ' <small>(...)</small>' : ''}</td>
+                                <td>${item.portugues[0]}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
         </div>
     `).join('');
 }
