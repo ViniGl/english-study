@@ -1,30 +1,39 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Mastery - Flashcards</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="container">
         <header>
             <h1>English <span>Study</span></h1>
             <nav class="tabs">
-                <button class="tab-btn active" data-target="setup-screen">Praticar</button>
+                <button class="tab-btn active" data-target="setup-screen">EN ➔ PT</button>
+                <button class="tab-btn" data-target="setup-screen-reverse">PT ➔ EN</button>
                 <button class="tab-btn" data-target="vocab-screen">Vocabulário</button>
             </nav>
         </header>
 
         <section id="setup-screen" class="tab-content active">
-            <p>Selecione as categorias para praticar:</p>
+            <p>Selecione as categorias para traduzir do <strong>Inglês para o Português</strong>:</p>
             <div id="category-list" class="category-grid"></div>
             <button id="start-btn" class="btn-primary">Iniciar Prática</button>
         </section>
 
+        <section id="setup-screen-reverse" class="tab-content hidden">
+            <p>Selecione as categorias para traduzir do <strong>Português para o Inglês</strong>:</p>
+            <div id="category-list-reverse" class="category-grid"></div>
+            <button id="start-btn-reverse" class="btn-primary">Iniciar Prática Reversa</button>
+        </section>
+
         <section id="vocab-screen" class="tab-content hidden">
             <div id="vocab-tables-container">
-                </div>
+            </div>
         </section>
 
         <section id="exercise-screen" class="tab-content hidden">
@@ -57,4 +66,5 @@
     </div>
     <script src="script.js"></script>
 </body>
+
 </html>

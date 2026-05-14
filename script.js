@@ -502,6 +502,7 @@ const DATABASE = {
 // --- ESTADO DA APLICAÇÃO ---
 let sessionWords = [];
 let currentIndex = 0;
+let isReverseMode = false;
 
 // --- ELEMENTOS DO DOM ---
 const tabButtons = document.querySelectorAll('.tab-btn');
@@ -524,9 +525,13 @@ const nextBtn = document.getElementById('next-btn');
 const quitBtn = document.getElementById('quit-btn');
 const restartBtn = document.getElementById('restart-btn');
 
+const categoryListReverse = document.getElementById('category-list-reverse');
+const startBtnReverse = document.getElementById('start-btn-reverse');
+
 // --- INICIALIZAÇÃO ---
 function init() {
     renderCategoryCheckboxes();
+    renderCategoryCheckboxesReverse(); // Nova função
     renderVocabTables();
     setupTabNavigation();
 }
@@ -535,6 +540,17 @@ function renderCategoryCheckboxes() {
     categoryList.innerHTML = Object.keys(DATABASE).map(cat => `
         <label class="category-item">
             <input type="checkbox" name="category" value="${cat}">
+            <span>${cat}</span>
+        </label>
+    `).join('');
+}
+
+// Renderizar checkboxes na nova aba
+function renderCategoryCheckboxesReverse() {
+    if (!categoryListReverse) return;
+    categoryListReverse.innerHTML = Object.keys(DATABASE).map(cat => `
+        <label class="category-item">
+            <input type="checkbox" name="category-reverse" value="${cat}">
             <span>${cat}</span>
         </label>
     `).join('');
@@ -581,6 +597,20 @@ function setupTabNavigation() {
 }
 
 // --- LÓGICA DO EXERCÍCIO ---
+startBtnReverse.addEventListener('click', () => {
+    const selectedCats = Array.from(document.querySelectorAll('input[name="category-reverse"]:checked'))
+                              .map(cb => cb.value);
+    
+    if (selectedCats.length === 0) {
+        alert("Selecione ao menos uma categoria.");
+        return;
+    }
+
+    isReverseMode = true; // Ativa modo reverso
+    prepareSession(selectedCats);
+});
+
+// Ajuste no StartBtn Original para garantir que o modo reverso esteja desativado
 startBtn.addEventListener('click', () => {
     const selectedCats = Array.from(document.querySelectorAll('input[name="category"]:checked'))
                               .map(cb => cb.value);
@@ -590,18 +620,30 @@ startBtn.addEventListener('click', () => {
         return;
     }
 
+    isReverseMode = false; // Modo normal (EN -> PT)
+    prepareSession(selectedCats);
+});
+
+function prepareSession(categories) {
     sessionWords = [];
-    selectedCats.forEach(cat => { sessionWords = [...sessionWords, ...DATABASE[cat]]; });
+    categories.forEach(cat => { sessionWords = [...sessionWords, ...DATABASE[cat]]; });
     sessionWords.sort(() => Math.random() - 0.5);
     
     currentIndex = 0;
-    showScreen(exerciseScreen);
+    showScreen(document.getElementById('exercise-screen'));
     loadWord();
-});
+}
 
 function loadWord() {
     const currentWord = sessionWords[currentIndex];
-    englishTermsDisplay.textContent = currentWord.ingles.join(' / ');
+    
+    // Se for reverso, mostra PT e pede EN. Se não, o contrário.
+    const displayTerms = isReverseMode ? currentWord.portugues : currentWord.ingles;
+    const labelHint = isReverseMode ? "Traduza para Inglês" : "Traduza para Português";
+
+    englishTermsDisplay.textContent = displayTerms.join(' / ');
+    document.querySelector('.term-display small').textContent = labelHint;
+
     answerInput.value = "";
     answerInput.className = "";
     feedbackMessage.textContent = "";
@@ -617,16 +659,28 @@ function loadWord() {
 function verifyAnswer() {
     const userInput = answerInput.value.trim().toLowerCase();
     const currentWord = sessionWords[currentIndex];
-    const validAnswers = currentWord.portugues.map(p => p.toLowerCase());
+    
+    // Define quais são as respostas válidas baseado no modo
+    const validAnswers = isReverseMode 
+        ? currentWord.ingles.map(i => i.toLowerCase()) 
+        : currentWord.portugues.map(p => p.toLowerCase());
 
-    if (validAnswers.includes(userInput)) {
+    // Se o usuário escrever "To walk" mas a resposta for "walk", ou vice-versa
+    // Podemos normalizar removendo o "to " de verbos no modo reverso
+    const normalizedInput = userInput.startsWith('to ') ? userInput.slice(3) : userInput;
+    const isCorrect = validAnswers.some(ans => {
+        const normalizedAns = ans.startsWith('to ') ? ans.slice(3) : ans;
+        return normalizedInput === normalizedAns;
+    });
+
+    if (isCorrect) {
         answerInput.classList.add('success');
-        feedbackMessage.textContent = "Correto!";
+        feedbackMessage.textContent = "Correct!";
         feedbackMessage.style.color = "var(--success-color)";
         prepareNext();
     } else {
         answerInput.classList.add('error');
-        feedbackMessage.textContent = "Incorreto. Tente novamente.";
+        feedbackMessage.textContent = "Try again!";
         feedbackMessage.style.color = "var(--error-color)";
         setTimeout(() => answerInput.classList.remove('error'), 500);
     }
@@ -654,7 +708,8 @@ nextBtn.addEventListener('click', () => {
 
 showAnswerBtn.addEventListener('click', () => {
     const currentWord = sessionWords[currentIndex];
-    feedbackMessage.textContent = `Resposta: ${currentWord.portugues.join(', ')}`;
+    const correctOnes = isReverseMode ? currentWord.ingles : currentWord.portugues;
+    feedbackMessage.textContent = `Resposta: ${correctOnes.join(', ')}`;
     feedbackMessage.style.color = "var(--text-color)";
     prepareNext();
 });
