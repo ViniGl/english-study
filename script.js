@@ -660,28 +660,45 @@ function verifyAnswer() {
     const userInput = answerInput.value.trim().toLowerCase();
     const currentWord = sessionWords[currentIndex];
     
-    // Define quais são as respostas válidas baseado no modo
+    // Define quais são as respostas válidas baseado no modo (Normal ou Reverso)
     const validAnswers = isReverseMode 
         ? currentWord.ingles.map(i => i.toLowerCase()) 
         : currentWord.portugues.map(p => p.toLowerCase());
 
-    // Se o usuário escrever "To walk" mas a resposta for "walk", ou vice-versa
-    // Podemos normalizar removendo o "to " de verbos no modo reverso
+    // Normalização básica para o "to " em verbos
     const normalizedInput = userInput.startsWith('to ') ? userInput.slice(3) : userInput;
+    
     const isCorrect = validAnswers.some(ans => {
         const normalizedAns = ans.startsWith('to ') ? ans.slice(3) : ans;
         return normalizedInput === normalizedAns;
     });
 
     if (isCorrect) {
+        // Feedback visual de acerto
         answerInput.classList.add('success');
         feedbackMessage.textContent = "Correct!";
         feedbackMessage.style.color = "var(--success-color)";
-        prepareNext();
+        
+        // Desabilita o input para evitar múltiplas entradas
+        answerInput.disabled = true;
+
+        // QoL: Avanço automático após 800ms
+        setTimeout(() => {
+            currentIndex++;
+            if (currentIndex < sessionWords.length) {
+                loadWord();
+            } else {
+                showScreen(document.getElementById('end-screen'));
+            }
+        }, 800); 
+
     } else {
+        // Feedback visual de erro
         answerInput.classList.add('error');
         feedbackMessage.textContent = "Try again!";
         feedbackMessage.style.color = "var(--error-color)";
+        
+        // Remove a classe de erro após a animação de "shake" se você tiver uma
         setTimeout(() => answerInput.classList.remove('error'), 500);
     }
 }
